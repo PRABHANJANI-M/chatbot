@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RestroFlow AI Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+.fade{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-[#05080F] via-[#080E1A] to-black text-white flex items-center justify-center h-screen">
+
+<div class="w-full max-w-md h-[600px] glass rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+
+<!-- HEADER -->
+<div class="p-4 border-b border-white/10 flex items-center justify-between">
+<div>
+<h2 class="font-bold text-lg text-orange-400">RestroFlow AI</h2>
+<p class="text-xs text-gray-400">Restaurant Business Assistant</p>
+</div>
+<span class="h-3 w-3 bg-green-400 rounded-full"></span>
+</div>
+
+<!-- CHAT BODY -->
+<div id="chat" class="flex-1 p-4 space-y-3 overflow-y-auto text-sm">
+
+<div class="fade bg-white/10 p-3 rounded-xl w-fit">
+Hi 👋 I'm your restaurant AI assistant. Ask me anything!
+</div>
+
+</div>
+
+<!-- INPUT -->
+<div class="p-3 border-t border-white/10 flex gap-2">
+<input id="input" class="flex-1 bg-black/40 rounded-xl px-3 py-2 outline-none" placeholder="Ask about sales, menu, customers..." />
+<button onclick="send()" class="bg-orange-500 hover:bg-orange-600 transition px-4 py-2 rounded-xl text-black font-semibold">Send</button>
+</div>
+
+</div>
+
+<script>
+function send(){
+const input=document.getElementById('input')
+const chat=document.getElementById('chat')
+if(!input.value) return
+
+chat.innerHTML+=`
+<div class="fade flex justify-end">
+  <div class="bg-orange-500 text-black p-3 rounded-xl max-w-xs">${input.value}</div>
+</div>
+`
+
+setTimeout(()=>{
+chat.innerHTML+=`
+<div class="fade bg-white/10 p-3 rounded-xl w-fit max-w-xs">
+AI: I'm analyzing your restaurant data to give insights on "${input.value}"
+</div>
+`
+chat.scrollTop=chat.scrollHeight
+},600)
+
+input.value=""
+}
+</script>
+
+</body>
+</html>
